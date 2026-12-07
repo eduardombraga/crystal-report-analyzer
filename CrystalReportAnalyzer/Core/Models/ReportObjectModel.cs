@@ -30,4 +30,34 @@ public class ReportObjectModel
 
     /// <summary>Name of the referenced subreport, for subreport objects; empty otherwise.</summary>
     public string SubreportName { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Font of this object, for the kinds that have one (text and field objects); null otherwise.
+    /// </summary>
+    public FontModel? Font { get; set; }
+
+    /// <summary>
+    /// Horizontal text alignment as Crystal's <c>Alignment</c> in text form ("LeftAlign",
+    /// "HorizontalCenterAlign", "RightAlign", "Justified", ...); empty when not applicable.
+    /// </summary>
+    public string HorizontalAlignment { get; set; } = string.Empty;
+
+    /// <summary>Font/foreground colour as CSS <c>#RRGGBB</c>; empty when unset.</summary>
+    public string FontColor { get; set; } = string.Empty;
+
+    /// <summary>Object background colour as CSS <c>#RRGGBB</c>; empty when none/transparent.</summary>
+    public string BackgroundColor { get; set; } = string.Empty;
+
+    /// <summary>Border styling; null when the object has no border information.</summary>
+    public BorderModel? Border { get; set; }
+
+    /// <summary>
+    /// Conditional formatting formulas on this object, keyed by the Crystal property they drive
+    /// (e.g. "BackgroundColor", "FontColor", "EnableSuppress"), with the Crystal formula source as
+    /// the value. Empty when the object has none.
+    /// A conditional formula overrides the corresponding static value at render time, so a renderer
+    /// must evaluate it rather than trust <see cref="BackgroundColor"/>/<see cref="FontColor"/>:
+    /// row-level colour banding is usually expressed here, per object, not on the section.
+    /// </summary>
+    public Dictionary<string, string> ConditionalFormulas { get; set; } = new();
 }
